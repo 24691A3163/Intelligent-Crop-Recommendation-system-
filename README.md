@@ -276,3 +276,31 @@ This script validates:
 - [x] Research metrics match experimental outputs
 - [x] Preprocessing pipelines and feature ordering remain 100% faithful to the original research implementation
 
+---
+
+## 🌐 Live Deployment (Auto-Deploy on GitHub Push)
+
+Because this project includes both a **React (Vite) frontend** and a **Python FastAPI + PyTorch/XGBoost ML backend**, here are the included deployment configs that automatically build and run live when you push to GitHub:
+
+### Option A: One-Click Full-Stack Auto-Deploy via Render (`render.yaml`)
+1. Push your repository to GitHub.
+2. In the [Render Dashboard](https://dashboard.render.com), click **New + -> Blueprint** and select this GitHub repository.
+3. Render automatically reads `render.yaml` and deploys:
+   - **`crop-recommendation-api`** (FastAPI + 12 ML/DL models on Python 3.12 with `/health` check)
+   - **`crop-recommendation-web`** (React + Vite static site automatically wired to the backend API URL)
+4. *(Optional)* Add `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and `SUPABASE_JWT_SECRET` in Render environment variables if using live Supabase Auth/DB.
+
+### Option B: GitHub Pages Frontend + Cloud Backend (`.github/workflows/deploy-pages.yml`)
+1. Deploy the backend to **Render** (`render.yaml`), **Railway** (`railway.json` / `Dockerfile`), or any Docker host (`Dockerfile`).
+2. In your GitHub repo go to **Settings -> Pages** and set **Source** to **GitHub Actions**.
+3. In **Settings -> Secrets and variables -> Actions -> Variables**, add:
+   - `VITE_API_URL` = your live backend URL (e.g., `https://crop-recommendation-api.onrender.com`)
+   - *(Optional)* `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`
+4. Every push to `main` runs CI tests (`.github/workflows/ci.yml`) and deploys the live frontend to GitHub Pages.
+
+### Option C: Vercel / Netlify (Frontend) + Railway / Docker (Backend)
+- **Vercel**: Import the repo with **Root Directory** set to `frontend` (`frontend/vercel.json` is preconfigured) and set `VITE_API_URL`.
+- **Netlify**: Import the repo with **Base directory** `frontend` (`frontend/netlify.toml` is preconfigured) and set `VITE_API_URL`.
+- **Railway / Docker**: Uses `Dockerfile` and `railway.json` (with CPU-only PyTorch for fast, lightweight builds).
+
+

@@ -1,0 +1,16 @@
+.git
+.github
+.ipynb_checkpoints
+frontend
+tests
+*.ipynb
+Crop_recommendation.csv
+__pycache__
+*.pyc
+.env
+.env.*
+.venv
+venv
+node_modules
+*.log
+
